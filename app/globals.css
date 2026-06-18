@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-base: #0a0a0a;
+  --bg-panel: #14171a;
+  --bg-panel-raised: #1a1e1c;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --text-primary: #ececea;
+  --text-secondary: #8c9389;
+  --text-muted: #5b6058;
+  --accent: #b8e986;
+  --accent-dim: #7a9462;
+  --danger: #e88a7d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-poppins), -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@keyframes pulseBar {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.bar-mendengarkan {
+  animation: pulseBar 0.9s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pesan-masuk {
+  animation: fadeInUp 0.25s ease-out;
+}
+
+.noise-bg {
+  background-image: radial-gradient(circle at 20% 10%, rgba(184, 233, 134, 0.04), transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(184, 233, 134, 0.03), transparent 50%);
 }
